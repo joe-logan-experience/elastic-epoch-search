@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: brainstore
+      POSTGRES_DB: tantivystore
     ports: ["5432:5432"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
 
@@ -29,11 +29,11 @@ services:
     entrypoint: >
       /bin/sh -c "
       /usr/bin/mc alias set local http://minio:9000 minio miniosecret;
-      /usr/bin/mc mb -p local/brainstore-data || true;
+      /usr/bin/mc mb -p local/tantivystore-data || true;
       exit 0;
       "
 
-  brainstore:
+  tantivystore:
     build: .
     depends_on: [postgres, redis, minio, createbucket]
     env_file: .env

@@ -9,7 +9,7 @@ pub async fn run_worker(s3: S3Store, db: sqlx::PgPool, lock: DistLock) -> anyhow
     let holder = format!("worker-{}", uuid::Uuid::new_v4());
     loop {
         // Take a global compactor lock (coarse)
-        if lock.try_acquire("brainstore:compactor", &holder, 30).await? {
+        if lock.try_acquire("tantivystore:compactor", &holder, 30).await? {
             // find unprocessed wal segments for any dataset
             let rows: Vec<(String, String)> = sqlx::query_as("SELECT dataset, s3_key FROM wal_segments WHERE processed = false ORDER BY created_at ASC LIMIT 100")
                 .fetch_all(&db)
@@ -17,7 +17,7 @@ pub async fn run_worker(s3: S3Store, db: sqlx::PgPool, lock: DistLock) -> anyhow
             if rows.is_empty() {
                 // sleep briefly
                 tokio::time::sleep(Duration::from_secs(2)).await;
-                let _ = lock.release("brainstore:compactor", &holder).await;
+                let _ = lock.release("tantivystore:compactor", &holder).await;
                 continue;
             }
             // Group by dataset
@@ -45,7 +45,7 @@ pub async fn run_worker(s3: S3Store, db: sqlx::PgPool, lock: DistLock) -> anyhow
                     }
                 }
             }
-            let _ = lock.release("brainstore:compactor", &holder).await;
+            let _ = lock.release("tantivystore:compactor", &holder).await;
         } else {
             // someone else is compacting
             tokio::time::sleep(Duration::from_millis(500)).await;

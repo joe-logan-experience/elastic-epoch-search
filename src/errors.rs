@@ -1,7 +1,7 @@
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-pub enum BrainstoreError {
+pub enum TantivystoreError {
     #[error("not found")]
     NotFound,
     #[error(transparent)]

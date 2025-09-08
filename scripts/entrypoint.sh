@@ -2,16 +2,16 @@
 set -eu
 
 # Run minimal migrations (idempotent)
-/app/brainstore migrate
+/app/tantivystore migrate
 
-ROLE=${BRAINSTORE_ROLE:-both}
+ROLE=${TANTIVYSTORE_ROLE:-both}
 
 if [ "$ROLE" = "serve" ]; then
-  exec /app/brainstore serve
+  exec /app/tantivystore serve
 elif [ "$ROLE" = "worker" ]; then
-  exec /app/brainstore worker
+  exec /app/tantivystore worker
 else
   # both
-  /app/brainstore worker &
-  exec /app/brainstore serve
+  /app/tantivystore worker &
+  exec /app/tantivystore serve
 fi

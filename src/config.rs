@@ -15,11 +15,11 @@ pub struct S3Config {
 #[command(author, version, about)]
 pub struct Args {
     /// Bind address, e.g. 0.0.0.0:8080
-    #[arg(long, env = "BRAINSTORE_BIND", default_value = "0.0.0.0:8080")]
+    #[arg(long, env = "TANTIVYSTORE_BIND", default_value = "0.0.0.0:8080")]
     pub bind: String,
 
     /// S3 URI e.g., s3://bucket/prefix/
-    #[arg(long, env = "BRAINSTORE_S3_URI")]
+    #[arg(long, env = "TANTIVYSTORE_S3_URI")]
     pub s3_uri: String,
 
     /// Optional AWS endpoint URL (for MinIO or custom S3-compatible)
@@ -31,19 +31,19 @@ pub struct Args {
     pub aws_region: Option<String>,
 
     /// Postgres URL
-    #[arg(long, env = "BRAINSTORE_DATABASE_URL")]
+    #[arg(long, env = "TANTIVYSTORE_DATABASE_URL")]
     pub database_url: String,
 
     /// Redis URL
-    #[arg(long, env = "BRAINSTORE_REDIS_URL")]
+    #[arg(long, env = "TANTIVYSTORE_REDIS_URL")]
     pub redis_url: String,
 
     /// Local cache for downloaded indices
-    #[arg(long, env = "BRAINSTORE_CACHE_DIR", default_value = "/tmp/brainstore-cache")]
+    #[arg(long, env = "TANTIVYSTORE_CACHE_DIR", default_value = "/tmp/tantivystore-cache")]
     pub cache_dir: String,
 
     /// Role: serve|worker|both (both = default in Docker entrypoint)
-    #[arg(long, env = "BRAINSTORE_ROLE", default_value = "both")]
+    #[arg(long, env = "TANTIVYSTORE_ROLE", default_value = "both")]
     pub role: String,
 }
 
@@ -68,7 +68,7 @@ impl Config {
                 None => (rest.to_string(), String::new()),
             }
         } else {
-            anyhow::bail!("BRAINSTORE_S3_URI must start with s3://");
+            anyhow::bail!("TANTIVYSTORE_S3_URI must start with s3://");
         };
 
         let force_path_style = args.aws_endpoint_url.is_some(); // needed for MinIO/local

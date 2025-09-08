@@ -1,4 +1,4 @@
-# Brainstore (OSS-inspired MVP)
+# TantivyStore (OSS-inspired MVP)
 
 > A minimal, self-hostable text search service for massive datasets using **S3 (data)**, **Postgres (metadata)**, **Redis (locks)**, and **Tantivy** for full‑text search — all packaged as a **single Rust binary**.
 
@@ -37,10 +37,10 @@ This MVP is inspired by the architecture described by Braintrust for *Brainstore
 
 The service reads configuration from env vars. With Docker, these are supplied by `.env`:
 
-- **S3 (data)**: `BRAINSTORE_S3_URI=s3://brainstore-data/` and (for MinIO) `AWS_ENDPOINT_URL=http://minio:9000`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`. Path-style is enabled automatically for non-AWS endpoints.
-- **Postgres (metadata)**: `BRAINSTORE_DATABASE_URL=postgres://postgres:postgres@postgres:5432/brainstore`
-- **Redis (locks)**: `BRAINSTORE_REDIS_URL=redis://redis:6379/0`
-- Optional: `BRAINSTORE_CACHE_DIR=/data/cache` for local index cache
+- **S3 (data)**: `TANTIVYSTORE_S3_URI=s3://tantivystore-data/` and (for MinIO) `AWS_ENDPOINT_URL=http://minio:9000`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`. Path-style is enabled automatically for non-AWS endpoints.
+- **Postgres (metadata)**: `TANTIVYSTORE_DATABASE_URL=postgres://postgres:postgres@postgres:5432/tantivystore`
+- **Redis (locks)**: `TANTIVYSTORE_REDIS_URL=redis://redis:6379/0`
+- Optional: `TANTIVYSTORE_CACHE_DIR=/data/cache` for local index cache
 
 ## Data layout (S3)
 
